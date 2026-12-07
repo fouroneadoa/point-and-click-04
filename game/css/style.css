@@ -1,0 +1,31 @@
+/* style.css — the page around the canvas. The game itself is one canvas;
+   this file only centers it on a dark page and styles the hint line. */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #05070f;
+  color: #f4e3bb;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+main {
+  width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  cursor: default;
+  background: #070b18;
+}
+
+.hint {
+  margin: 10px 4px 0;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(244, 227, 187, 0.6);
+  text-align: center;
+}
