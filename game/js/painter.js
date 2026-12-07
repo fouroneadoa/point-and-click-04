@@ -632,20 +632,26 @@ function paintMara(ctx, rng, x, baseY, h, S, t) {
   ctx.fillRect(x - coatW * 0.46, baseY - h * 0.42, coatW * 0.92, 9);
   ctx.fillStyle = PAL.brassMid;
   ctx.fillRect(x - 7, baseY - h * 0.42 - 2, 14, 13);
-  // Scarf: a tapering ribbon, wind-caught, drooping and waving — cloth, not a plank.
+  // Scarf: a ribbon hanging DOWN from the neck, draped on the chest — cloth
+  // with folds and an S-wave, never a horizontal limb. It hangs, it never points.
   (function () {
-    var sway = Math.sin(t * 1.3) * 4;
+    var sway = Math.sin(t * 1.3) * 3;
     ctx.fillStyle = PAL.scarf;
     ctx.beginPath();
-    ctx.moveTo(x - 4, coatTop + h * 0.06);
-    ctx.quadraticCurveTo(x - 52, coatTop + h * 0.14 + sway, x - 92, coatTop + h * 0.1 + sway);
-    ctx.quadraticCurveTo(x - 108, coatTop + h * 0.1 + sway, x - 116, coatTop + h * 0.16 + sway);
-    ctx.quadraticCurveTo(x - 100, coatTop + h * 0.2 + sway, x - 56, coatTop + h * 0.22 + sway);
-    ctx.quadraticCurveTo(x - 20, coatTop + h * 0.2, x - 4, coatTop + h * 0.16);
+    ctx.moveTo(x - h * 0.11, coatTop + h * 0.03);
+    ctx.quadraticCurveTo(x - h * 0.13, coatTop + h * 0.2, x - h * 0.08, coatTop + h * 0.34);
+    ctx.quadraticCurveTo(x - h * 0.05 + sway, coatTop + h * 0.44, x - h * 0.07 + sway, coatTop + h * 0.5);
+    ctx.quadraticCurveTo(x - h * 0.02 + sway, coatTop + h * 0.53, x + h * 0.01 + sway, coatTop + h * 0.48);
+    ctx.quadraticCurveTo(x + h * 0.04, coatTop + h * 0.34, x + h * 0.01, coatTop + h * 0.18);
+    ctx.quadraticCurveTo(x - h * 0.01, coatTop + h * 0.06, x - h * 0.05, coatTop + h * 0.03);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#ffe9a0'; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(x - 10, coatTop + h * 0.06);
-    ctx.quadraticCurveTo(x - 52, coatTop + h * 0.12 + sway, x - 104, coatTop + h * 0.12 + sway);
+    // Fold lines following the drape, top to tail.
+    ctx.strokeStyle = '#ffe9a0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x - h * 0.08, coatTop + h * 0.06);
+    ctx.quadraticCurveTo(x - h * 0.09, coatTop + h * 0.24, x - h * 0.06 + sway, coatTop + h * 0.44);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - h * 0.03, coatTop + h * 0.06);
+    ctx.quadraticCurveTo(x - h * 0.02, coatTop + h * 0.24, x - h * 0.01 + sway, coatTop + h * 0.42);
     ctx.stroke();
   })();
   // Head.
@@ -876,15 +882,16 @@ function paintDawn(ctx, S, t) {
     [0.78, burn ? PAL.dawnLow : '#a35a44'],
     [1, burn ? PAL.dawnGold : '#d8905a']]);
   ctx.fillRect(0, SCENE_Y, W, SCENE_H);
-  // Sun: low, huge, haloed, with long rays across the sky.
-  glow(ctx, sx, sy, 300, '#ffd98a', burn ? 0.85 : 0.5);
+  // Sun: low and warm, but no longer swallowing the frame — the sea, the
+  // boats and the two figures carry the payoff now.
+  glow(ctx, sx, sy, 210, '#ffd98a', burn ? 0.7 : 0.45);
   ctx.fillStyle = PAL.sunCore;
-  ctx.beginPath(); ctx.arc(sx, sy, burn ? 62 : 48, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(sx, sy, burn ? 44 : 38, 0, Math.PI * 2); ctx.fill();
   ctx.save(); ctx.globalAlpha = 0.35; ctx.strokeStyle = '#ffe9b0'; ctx.lineWidth = 3;
   for (var r = 0; r < 8; r++) {
     var a = -0.5 + r * 0.32;
-    ctx.beginPath(); ctx.moveTo(sx + Math.cos(a) * 80, sy + Math.sin(a) * 80);
-    ctx.lineTo(sx + Math.cos(a) * 210, sy + Math.sin(a) * 210); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx + Math.cos(a) * 62, sy + Math.sin(a) * 62);
+    ctx.lineTo(sx + Math.cos(a) * 150, sy + Math.sin(a) * 150); ctx.stroke();
   }
   ctx.restore();
   // Dawn clouds: soft, low, irregular — overlapping washes, never saucers.
@@ -927,14 +934,17 @@ function paintDawn(ctx, S, t) {
   }
   // Seven boats home on the burn ending; four home, three still beached on keep.
   var boats = burn ? 7 : 4;
-  var spots = [[180, 430, 1.15], [380, 452, 1.3], [590, 428, 1.05], [790, 455, 1.25], [980, 432, 1.1], [1120, 452, 0.9], [60, 460, 0.85]];
+  // Bigger and closer: the boats ARE the payoff, so they fill the foreground.
+  var spots = [[170, 448, 1.7], [390, 470, 1.9], [600, 446, 1.6], [810, 472, 1.85], [990, 448, 1.65], [1130, 470, 1.35], [70, 478, 1.25]];
   for (var b = 0; b < boats; b++) {
     paintBoat(ctx, rng, spots[b][0], spots[b][1], spots[b][2], burn);
   }
   if (!burn) {
-    // Three boats still asleep on the sand, dark and unlit.
+    // Three boats still asleep on the sand, dark and unlit — parked in the
+    // gaps between the home boats, clear of the two figures on the pier.
+    var beachSpots = [70, 500, 1060];
     for (var sb = 0; sb < 3; sb++) {
-      var bx = 240 + sb * 380;
+      var bx = beachSpots[sb];
       ctx.save(); ctx.globalAlpha = 0.75; ctx.fillStyle = '#0a0f1c';
       ctx.beginPath(); ctx.moveTo(bx - 22, 500); ctx.lineTo(bx + 22, 500);
       ctx.lineTo(bx + 14, 510); ctx.lineTo(bx - 14, 510); ctx.closePath(); ctx.fill();
@@ -948,6 +958,22 @@ function paintDawn(ctx, S, t) {
     ctx.beginPath(); ctx.moveTo(gx - 9, gy);
     ctx.quadraticCurveTo(gx, gy - 7, gx + 9, gy); ctx.stroke();
   }
+  // The payoff, written IN the scene — not only in the chrome below: at a
+  // glance the frame says how many boats came home and what it banked.
+  (function () {
+    var label = burn ? '7 BOATS HOME · BANKED 1,200' : '4 BOATS HOME · BANKED 900';
+    ctx.save();
+    ctx.font = 'bold 24px Georgia, serif';
+    var tw = ctx.measureText(label).width;
+    var pw = tw + 44, ph = 46, px = 640 - pw / 2, py = 314;
+    ctx.fillStyle = 'rgba(8,6,4,0.8)';
+    roundRect(ctx, px, py, pw, ph, 10); ctx.fill();
+    ctx.strokeStyle = PAL.gold; ctx.lineWidth = 2;
+    roundRect(ctx, px, py, pw, ph, 10); ctx.stroke();
+    ctx.fillStyle = '#ffd98a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, 640, py + ph / 2 + 1);
+    ctx.restore();
+  })();
   // The pier + Mara and Bram, rim-lit, watching the boats come home.
   ctx.fillStyle = lg(ctx, 0, 505, 0, SCENE_Y + SCENE_H, [[0, '#241708'], [1, '#0d0805']]);
   ctx.fillRect(0, 505, W, SCENE_Y + SCENE_H - 505);
@@ -955,9 +981,10 @@ function paintDawn(ctx, S, t) {
     ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(p * 96, 505); ctx.lineTo(p * 96 + 20, SCENE_Y + SCENE_H); ctx.stroke();
   }
-  // Small rim-lit figures: Mara with her lantern (now dark), Bram beside her.
-  paintDawnFigure(ctx, 170, 542, 112, true);
-  paintDawnFigure(ctx, 1080, 542, 118, false);
+  // Two rim-lit figures, big enough to read at 300px, standing in the gaps
+  // between the boats on the pier — Mara with her lantern (now dark), Bram beside her.
+  paintDawnFigure(ctx, 275, 542, 175, true);
+  paintDawnFigure(ctx, 900, 542, 182, false);
   hazeBand(ctx, 360, 30, '#ffd98a', 0.12);
 }
 
