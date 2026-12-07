@@ -818,7 +818,9 @@ function paintClimax(ctx, S, t) {
   ctx.fillStyle = '#ffd98a'; ctx.font = 'bold 58px Georgia, serif';
   ctx.fillText('BURN "ELLA"?', px + pw / 2, py + 118);
   ctx.fillStyle = PAL.parchment; ctx.font = '19px Georgia, serif';
+  ctx.textAlign = 'left';
   wrapText(ctx, 'One LIGHT left. One name left. The lamp is thirsty, the tide is at the glass, and ELLA is warm in your hands.', px + 56, py + 158, pw - 112, 27);
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#ff8a5a'; ctx.font = 'bold 16px Georgia, serif';
   ctx.fillText('DAWN IN 00:07  ·  TIDE +10m  ·  7 BOATS ON DRY SAND', px + pw / 2, py + 238);
   // BURN button: ember red, glowing. KEEP button: deep blue, quiet.
